@@ -14,6 +14,12 @@ jobs:
       - name: JSON validity
         run: |
           for f in .claude-plugin/marketplace.json plugins/lean-status/.claude-plugin/plugin.json lean/settings.lean.json; do jq . "$f" >/dev/null; done
+      - name: Hooks and status line
+        run: |
+          python3 -m py_compile lean/hooks/stop-tsc-diff.py
+          echo '{"prompt":"fix this bug"}' | sh lean/hooks/effort-reminder.sh | grep -q systemMessage
+          test -z "$(echo '{"prompt":"hello"}' | sh lean/hooks/effort-reminder.sh)"
+          echo '{"model":{"display_name":"X"}}' | sh lean/statusline.sh | grep -q '^X'
       - name: Installer smoke test (throwaway HOME)
         run: |
           export HOME="$(mktemp -d)"

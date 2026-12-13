@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- CI: hook and status line tests; Dependabot for GitHub Actions.
+
 ## 1.2.0
 
 - Added `./install.sh uninstall-lean` (removes the CLAUDE.md block and unmodified installed files; settings.json untouched).
