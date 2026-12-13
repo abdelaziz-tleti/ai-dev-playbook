@@ -95,7 +95,7 @@ Tune after install: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (default `200000`; `300000
 | [`rules/common/`](rules/common) | Language-agnostic rules: philosophy, coding style, git workflow, testing, performance, patterns, hooks, agent orchestration, security, code review, development workflow, debugging & investigation. |
 | [`rules/web/`](rules/web) | Web/frontend-specific rules that extend `common/`: coding style, testing, performance, patterns, hooks, design quality, security. |
 | [`agents/best-practices-guardian.md`](agents/best-practices-guardian.md) | A Claude Code subagent definition that reads `BEST_PRACTICES.md` as its source of truth and audits/fixes code against it — security first, zero-regression second, SOLID third — or runs a debugging/investigation with proof-and-traceability discipline. |
-| [`install.sh`](install.sh) | Copies the rules (and the agent, for Claude Code) into a project or into your global config. |
+| [`install.sh`](install.sh), [`uninstall.sh`](uninstall.sh) | Copies the rules (and the agent, for Claude Code) into a project or into your global config, and reverts it. |
 | [`plugins/lean-status/`](plugins/lean-status) + [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Status-line mod for the desktop app, installed with `/plugin install` (see Lean install). |
 
 ## Why it's structured this way

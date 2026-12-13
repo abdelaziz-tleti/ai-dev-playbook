@@ -32,7 +32,7 @@ Condensed from `~/.claude/rules-full/common/*.md` (coding-style, testing, git-wo
 - Before new code: search existing implementations (`gh search code/repos`), then official docs (Context7), then package registries, then the web (Exa). Prefer proven libraries over hand-rolled code.
 - Plan with the blast radius (planner agent), TDD, then code-reviewer right after writing. Fix CRITICAL and HIGH, MEDIUM when possible.
 - Commit: `<type>: <description>`, types feat, fix, refactor, docs, test, chore, perf, ci. Attribution follows the active session config.
-- PR: read the full history and `git diff <base>...HEAD`, write summary and test plan with TODOs. Never push except where CLAUDE.md rule 8 allows: give the user `git push -u origin <branch>`.
+- PR: read the full history and `git diff <base>...HEAD`, write summary and test plan with TODOs. Never push yourself unless the user's own rules allow it: give the user `git push -u origin <branch>`.
 - Before requesting review: CI green, no conflicts, branch up to date.
 
 ## Review
@@ -66,7 +66,7 @@ Applies when code touches login, 2FA, password reset, e-mail change, sessions, t
 Applies to bugs, incidents, fraud, data anomalies, performance, and any "done / working / fine" claim.
 - Back every claim with an artifact (query result, log line, trace, repro). Label PROVEN, HYPOTHESIS or RULED OUT. Absence of evidence proves nothing; a theoretical weakness is not a proven exploit.
 - "Done", "passing", "fixed", "no regression" only after a check in this session. "Is it really ok?" means re-verify, not repeat. If unverifiable, say so.
-- Scope the check to the claim: repo consistency is not end-to-end. For anything installed, deployed or run elsewhere, run it on a realistic target and inspect the result (the install.sh lesson).
+- Scope the check to the claim: repo consistency is not end-to-end. For anything installed, deployed or run elsewhere, run it on a realistic target and inspect the result.
 - Full depth on the first review: structure, runtime, factual accuracy, cross-file consistency. A repeat ask that finds new bugs means a missing check category: name it.
 - Traceability: exact command or query, time, data source, literal result. Concrete IDs (transaction, user, request, SHA, timestamp), never "some users". Keep the query log.
 - No inflation: deduplicate; say whether net or gross; give a range when unsure.

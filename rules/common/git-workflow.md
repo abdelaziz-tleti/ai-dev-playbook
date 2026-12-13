@@ -18,7 +18,7 @@ When creating PRs:
 2. Use `git diff [base-branch]...HEAD` to see all changes
 3. Draft comprehensive PR summary
 4. Include test plan with TODOs
-5. Never push yourself (global rule 8). Give the user the command `git push -u origin <branch>` to run
+5. Never push yourself unless the user's own rules allow it. Give the user the command `git push -u origin <branch>` to run
 
 > For the full development process (planning, TDD, code review) before git operations,
 > see [development-workflow.md](./development-workflow.md).

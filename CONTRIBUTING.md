@@ -12,8 +12,8 @@ Issues and pull requests are welcome.
 ## Before opening a PR
 
 ```bash
-bash -n install.sh lean/*.sh lean/hooks/*.sh
-shellcheck -S warning install.sh lean/*.sh lean/hooks/*.sh
+bash -n install.sh uninstall.sh lean/*.sh lean/hooks/*.sh
+shellcheck -S warning install.sh uninstall.sh lean/*.sh lean/hooks/*.sh
 for f in .claude-plugin/marketplace.json plugins/lean-status/.claude-plugin/plugin.json lean/settings.lean.json; do jq . "$f" >/dev/null; done
 export HOME="$(mktemp -d)" && ./install.sh lean && ./install.sh uninstall-lean
 ```
