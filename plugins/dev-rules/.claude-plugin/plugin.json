@@ -1,6 +1,6 @@
 {
   "name": "dev-rules",
-  "displayName": "Dev Rules Optimisation",
+  "displayName": "GreenDev",
   "version": "1.0.0",
   "description": "Engineering guardrails for AI coding agents: condensed core rules skill, a best-practices review agent, and the caveman and token-lean skills.",
   "author": { "name": "abdelaziz-tleti" },
