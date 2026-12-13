@@ -38,7 +38,7 @@ Condensed from `~/.claude/rules-full/common/*.md` (coding-style, testing, git-wo
 ## Review
 - Triggers: any code change, before commit or merge, auth, payments, user data, architecture changes.
 - security-reviewer for auth, user input, DB queries, file system, external APIs, crypto, payments. Language reviewers: typescript-, python-, go-, rust-, symfony-reviewer. Check the security checklist first.
-- Checklist: no secrets, full suite green, coverage, readable names, sizes above, explicit errors, no debug output, tests for new code.
+- Checklist: the Security list below, full suite green, coverage, readable names, size limits, explicit errors, no debug output, tests for new code.
 - Severity: CRITICAL (security, data loss) blocks; HIGH (bug) fix before merge; MEDIUM consider; LOW optional. Approve only with no CRITICAL or HIGH.
 - Enumerate consumers; never assume a diff is isolated. Write "could regress X, please verify". A public API change updates every caller.
 - Also catch: SQL injection, XSS, path traversal, missing CSRF, auth bypass, N+1, missing pagination or limits, missing caching, SOLID violations (god objects, stable code edited instead of extended, weakened subtype contracts, fat interfaces, concrete dependencies in business logic).
@@ -65,11 +65,11 @@ Applies when code touches login, 2FA, password reset, e-mail change, sessions, t
 ## Investigation and status claims
 Applies to bugs, incidents, fraud, data anomalies, performance, and any "done / working / fine" claim.
 - Back every claim with an artifact (query result, log line, trace, repro). Label PROVEN, HYPOTHESIS or RULED OUT. Absence of evidence proves nothing; a theoretical weakness is not a proven exploit.
-- No unverified reassurance: "done", "passing", "fixed", "no regression" only after a check in this session. "Is it really ok?" means re-verify, not repeat. If unverifiable, say so.
+- "Done", "passing", "fixed", "no regression" only after a check in this session. "Is it really ok?" means re-verify, not repeat. If unverifiable, say so.
 - Scope the check to the claim: repo consistency is not end-to-end. For anything installed, deployed or run elsewhere, run it on a realistic target and inspect the result (the install.sh lesson).
 - Full depth on the first review: structure, runtime, factual accuracy, cross-file consistency. A repeat ask that finds new bugs means a missing check category: name it.
 - Traceability: exact command or query, time, data source, literal result. Concrete IDs (transaction, user, request, SHA, timestamp), never "some users". Keep the query log.
 - No inflation: deduplicate; say whether net or gross; give a range when unsure.
 - Report: summary with confidence, evidence, methodology, confidence per claim, open questions, prioritized next steps. Never present a hypothesis as a conclusion.
-- Findings must be reproducible by someone else. Never claim a mechanism (bypass, injection, race condition) without evidence it was exercised. A reassurance without evidence is a HYPOTHESIS. Report net impact (after mitigation, reversal, refund) by default. No jargon inflation.
+- Findings must be reproducible by someone else. Never claim a mechanism (bypass, injection, race condition) without evidence it was exercised. Report net impact (after mitigation, reversal, refund) by default.
 - Read-only while investigating: never run UPDATE/DELETE, kubectl exec or SSH into prod; hand mutating commands to the user. If a write seems needed to confirm a hypothesis, flag it and ask before proposing it.

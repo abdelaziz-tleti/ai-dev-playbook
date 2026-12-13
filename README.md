@@ -36,6 +36,8 @@ That's it — see [Lean install](#lean-install) and [Installation](#installation
 
 Safe to re-run: identical files are skipped, replaced files are backed up to `~/.claude/backups/ai-dev-playbook-<timestamp>/`, existing `env` keys and `statusLine` are kept, deny rules are merged, and the `CLAUDE.md` block is updated in place. If a previous `./install.sh global` put full rules under `~/.claude/rules/best-practices/{common,web}`, they are moved out so they are not loaded twice.
 
+To revert: `./install.sh uninstall-lean` removes the CLAUDE.md block and every installed file you have not modified. `settings.json` is left alone.
+
 Not installed (machine-specific, add by hand if wanted):
 - API gateway settings (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`): secrets stay out of this repo.
 - Memory files (`~/.claude/projects/*/memory/`): they hold project and incident data.

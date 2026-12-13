@@ -5,10 +5,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - name: Shell syntax and lint
         run: |
-          bash -n install.sh lean/install-lean.sh lean/statusline.sh lean/hooks/*.sh
-          shellcheck -S warning install.sh lean/install-lean.sh lean/statusline.sh lean/hooks/*.sh
+          bash -n install.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
+          shellcheck -S warning install.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
       - name: JSON validity
         run: |
           for f in .claude-plugin/marketplace.json plugins/lean-status/.claude-plugin/plugin.json lean/settings.lean.json; do jq . "$f" >/dev/null; done
@@ -19,3 +21,14 @@ jobs:
           test -f "$HOME/.claude/rules/best-practices/core.md"
           ./install.sh global && exit 1 || true
           ./install.sh lean
+          # lean is idempotent: a second run installs nothing new
+          test -z "$(./install.sh lean | grep '^Installed')"
+          # uninstall removes the block and the files it installed
+          ./install.sh uninstall-lean
+          test ! -f "$HOME/.claude/rules/best-practices/core.md"
+          ! grep -q 'ai-dev-playbook:lean' "$HOME/.claude/CLAUDE.md"
+      - name: Global mode on a fresh HOME, then lean guard
+        run: |
+          export HOME="$(mktemp -d)"
+          ./install.sh global
+          test -d "$HOME/.claude/rules/best-practices/common"

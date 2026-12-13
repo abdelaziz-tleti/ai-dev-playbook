@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Added `./install.sh uninstall-lean` (removes the CLAUDE.md block and unmodified installed files; settings.json untouched).
+- CI: idempotency, uninstall and global-mode checks; checkout without persisted credentials.
+- `core.md`: removed duplicated wording.
+
 ## 1.1.1
 
 - Project renamed to `ai-dev-playbook`; the installer migrates `ai-engineering-playbook` CLAUDE.md markers.
