@@ -11,4 +11,4 @@ Please report privately through GitHub's "Report a vulnerability" (Security tab)
 In scope: installer scripts overwriting or deleting user files unexpectedly, unsafe handling of `settings.json`, hooks that execute untrusted input.
 Out of scope: opinions about the rules themselves (open a normal issue).
 
-Every installer run backs up touched files under `~/.claude/backups/`.
+`lean` backs up every file it replaces under `~/.claude/backups/`. `global` and `project` overwrite `BEST_PRACTICES.md`, the agent and the rules folders in place, so keep your own edits elsewhere.
