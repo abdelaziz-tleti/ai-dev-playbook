@@ -1,0 +1,9 @@
+{
+  "name": "eng-guardrails",
+  "version": "1.0.0",
+  "description": "Engineering guardrails for AI coding agents: condensed core rules skill, a best-practices review agent, and the caveman and token-lean skills.",
+  "author": { "name": "abdelaziz-tleti" },
+  "license": "MIT",
+  "homepage": "https://github.com/abdelaziz-tleti/ai-dev-playbook",
+  "repository": "https://github.com/abdelaziz-tleti/ai-dev-playbook"
+}
