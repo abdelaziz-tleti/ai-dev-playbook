@@ -1,0 +1,8 @@
+{
+  "name": "ai-dev-playbook",
+  "version": "1.4.0",
+  "description": "Engineering rules for AI coding agents: condensed core rules loaded each session, a best-practices review agent, and the caveman and token-lean skills.",
+  "author": { "name": "abdelaziz-tleti" },
+  "license": "MIT",
+  "skills": ["./lean/skills/caveman", "./lean/skills/token-lean"]
+}

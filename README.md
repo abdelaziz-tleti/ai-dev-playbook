@@ -21,6 +21,17 @@ Then pick **one** of these (`./install.sh --help` lists them). It only copies fi
 
 That's it — see [Lean install](#lean-install) and [Installation](#installation) below for what each does, how to verify it, and how to update later.
 
+## Install as a Claude Code plugin
+
+Inside Claude Code:
+
+```
+/plugin marketplace add abdelaziz-tleti/ai-dev-playbook
+/plugin install ai-dev-playbook@ai-dev-playbook
+```
+
+You get the `caveman` and `token-lean` skills, the `best-practices-guardian` agent, and the condensed core rules injected at each session start. Update with `/plugin marketplace update`, remove with `/plugin uninstall ai-dev-playbook`. A plugin cannot edit `CLAUDE.md`, `settings.json` or the status line: use `./install.sh lean` for those. Do not use both, they overlap.
+
 ## Lean install
 
 `./install.sh lean` sets up Claude Code globally with the smallest always-loaded context. Requires `python3`; the status line also needs `jq`.

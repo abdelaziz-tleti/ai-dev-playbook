@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0
+
+- Installable as a Claude Code plugin (`ai-dev-playbook`): skills, review agent, core rules at session start. Marketplace now lists it next to `lean-status`.
+
 ## 1.3.0
 
 - Added `./install.sh uninstall global|project [path]` (removes unmodified installed files and the project `.gitignore` block).

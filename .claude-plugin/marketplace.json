@@ -1,5 +1,12 @@
 {
   "name": "ai-dev-playbook",
   "owner": { "name": "abdelaziz-tleti" },
-  "plugins": [{ "name": "lean-status", "source": "./plugins/lean-status" }]
+  "plugins": [
+    {
+      "name": "ai-dev-playbook",
+      "source": "./",
+      "description": "Core engineering rules loaded each session, a review agent, and the caveman and token-lean skills."
+    },
+    { "name": "lean-status", "source": "./plugins/lean-status" }
+  ]
 }
