@@ -104,8 +104,8 @@ echo "Installed agent to:      $DEST_AGENTS/best-practices-guardian.md"
 
 if [ "$MODE" = "project" ]; then
   GITIGNORE="$TARGET/.gitignore"
-  MARKER_START="# --- ai-engineering-playbook: developer tooling, never commit (installed by install.sh) ---"
-  MARKER_END="# --- end ai-engineering-playbook ---"
+  MARKER_START="# --- ai-dev-playbook: developer tooling, never commit (installed by install.sh) ---"
+  MARKER_END="# --- end ai-dev-playbook ---"
   if [ ! -f "$GITIGNORE" ] || ! grep -qF "$MARKER_START" "$GITIGNORE" 2>/dev/null; then
     {
       echo ""

@@ -7,8 +7,8 @@ This is not a linter config and not a style guide for one stack. It's a portable
 ## Quick Start
 
 ```bash
-git clone https://github.com/abdelaziz-tleti/ai-engineering-playbook.git
-cd ai-engineering-playbook
+git clone https://github.com/abdelaziz-tleti/ai-dev-playbook.git
+cd ai-dev-playbook
 ```
 
 Then pick **one** of these — `install.sh` always needs a mode, it will refuse to run without one:
@@ -34,7 +34,7 @@ That's it — see [Lean install](#lean-install) and [Installation](#installation
 | [`lean/settings.lean.json`](lean/settings.lean.json) | merged into `~/.claude/settings.json` | Read-deny on lockfiles, build output, minified files, `.env`; sub-agents on Sonnet by default; auto-compact at 200k tokens |
 | [`lean/CLAUDE.block.md`](lean/CLAUDE.block.md) + the default task rules from `BEST_PRACTICES.md` | marked block in `~/.claude/CLAUDE.md` | Starts caveman and token-lean every session, ultra-compact answers by default |
 
-Safe to re-run: identical files are skipped, replaced files are backed up to `~/.claude/backups/ai-engineering-playbook-<timestamp>/`, existing `env` keys and `statusLine` are kept, deny rules are merged, and the `CLAUDE.md` block is updated in place. If a previous `./install.sh global` put full rules under `~/.claude/rules/best-practices/{common,web}`, they are moved out so they are not loaded twice.
+Safe to re-run: identical files are skipped, replaced files are backed up to `~/.claude/backups/ai-dev-playbook-<timestamp>/`, existing `env` keys and `statusLine` are kept, deny rules are merged, and the `CLAUDE.md` block is updated in place. If a previous `./install.sh global` put full rules under `~/.claude/rules/best-practices/{common,web}`, they are moved out so they are not loaded twice.
 
 Not installed (machine-specific, add by hand if wanted):
 - API gateway settings (`ANTHROPIC_BASE_URL`, `ANTHROPIC_AUTH_TOKEN`): secrets stay out of this repo.
@@ -75,7 +75,7 @@ Use the command that really checks your sources: a root `type-check` script can 
 Optional, desktop app: the `statusLine` setting draws only in the terminal. [`plugins/lean-status`](plugins/lean-status) is a Claude Code mod (function hooks, early-access API) that pins the same line in the app's Code tab: model, effort, context used, session cost, and `new task? /clear` past 120k tokens. Install it once, at the prompt of a session:
 
 ```
-/plugin install lean-status --marketplace abdelaziz-tleti/ai-engineering-playbook
+/plugin install lean-status --marketplace abdelaziz-tleti/ai-dev-playbook
 ```
 
 Answer `y` to add the marketplace, then pick a scope. The effort appears from the first model request after the mod loads.
@@ -107,8 +107,8 @@ Tune after install: `CLAUDE_CODE_AUTO_COMPACT_WINDOW` (default `200000`; `300000
 Requires `bash` and `cp` (already on macOS/Linux). Clone this repo once, then run `install.sh` from inside it as many times as needed, targeting whatever machine/project you're on.
 
 ```bash
-git clone https://github.com/abdelaziz-tleti/ai-engineering-playbook.git
-cd ai-engineering-playbook
+git clone https://github.com/abdelaziz-tleti/ai-dev-playbook.git
+cd ai-dev-playbook
 ```
 
 ### Global install (once per machine)
@@ -150,11 +150,11 @@ Copies the same three things into `<repo>/.claude/rules/best-practices/`, `<repo
 **This is developer tooling, not project code — it must never get committed into someone else's repo.** These files are an opinionated standard and an agent that *helps write* code; they are not part of what the project ships. So `install.sh project` automatically appends a clearly marked block to that repo's `.gitignore`:
 
 ```gitignore
-# --- ai-engineering-playbook: developer tooling, never commit (installed by install.sh) ---
+# --- ai-dev-playbook: developer tooling, never commit (installed by install.sh) ---
 .claude/rules/best-practices/
 .claude/best-practices/
 .claude/agents/best-practices-guardian.md
-# --- end ai-engineering-playbook ---
+# --- end ai-dev-playbook ---
 ```
 
 Safe to run more than once (it won't duplicate the block). If you ever *do* want to share this standard with a specific team on purpose, remove that block by hand and commit the files deliberately — that should be an explicit choice, never a default.
@@ -173,7 +173,7 @@ git check-ignore -v .claude/rules/best-practices    # (project mode only) confir
 So, to actually pick up an update:
 
 ```bash
-cd ai-engineering-playbook        # wherever you cloned this repo
+cd ai-dev-playbook        # wherever you cloned this repo
 git pull origin main      # updates the CLONE only
 ./install.sh global       # re-run whichever mode/target you originally used —
                            # this is what actually updates the installed copy

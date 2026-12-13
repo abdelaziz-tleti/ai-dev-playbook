@@ -22,7 +22,7 @@ Check these locations, in this order, and use the first one found — this match
 
 1. `~/.claude/best-practices/BEST_PRACTICES.md` (global install)
 2. `.claude/best-practices/BEST_PRACTICES.md`, relative to the current project root (project install)
-3. `BEST_PRACTICES.md` at the root of this repo, if working inside `ai-engineering-playbook` itself
+3. `BEST_PRACTICES.md` at the root of this repo, if working inside `ai-dev-playbook` itself
 4. Anywhere else it may have been manually copied/symlinked (e.g. `docs/BEST_PRACTICES.md`) — search for it before giving up
 
 Everything below is a condensed index of what it contains, so you know what to check even before opening it, but the file itself always wins on detail or conflict.

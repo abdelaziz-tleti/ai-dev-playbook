@@ -7,7 +7,7 @@
 # ~/.claude/settings.json and adds a marked block to ~/.claude/CLAUDE.md.
 #
 # Safe to re-run. Every file it replaces is copied first to
-# ~/.claude/backups/ai-engineering-playbook-<timestamp>/. Existing settings are merged,
+# ~/.claude/backups/ai-dev-playbook-<timestamp>/. Existing settings are merged,
 # never overwritten: env keys and statusLine are only added when absent.
 
 set -euo pipefail
@@ -15,7 +15,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
 CLAUDE_DIR="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
-BACKUP_DIR="$CLAUDE_DIR/backups/ai-engineering-playbook-$(date +%Y%m%d-%H%M%S)-$$"
+BACKUP_DIR="$CLAUDE_DIR/backups/ai-dev-playbook-$(date +%Y%m%d-%H%M%S)-$$"
 
 command -v python3 >/dev/null || { echo "python3 is required" >&2; exit 1; }
 mkdir -p "$CLAUDE_DIR"
@@ -109,8 +109,8 @@ backup "$CLAUDE_DIR/CLAUDE.md"
 python3 - "$CLAUDE_DIR/CLAUDE.md" "$SCRIPT_DIR/CLAUDE.block.md" "$REPO_DIR/BEST_PRACTICES.md" <<'PY'
 import os, re, sys
 path, block_path, bp_path = sys.argv[1], sys.argv[2], sys.argv[3]
-start = "<!-- ai-engineering-playbook:lean start -->"
-end = "<!-- ai-engineering-playbook:lean end -->"
+start = "<!-- ai-dev-playbook:lean start -->"
+end = "<!-- ai-dev-playbook:lean end -->"
 rules = re.search(r"\*\*Before acting\*\*.*?Final report:[^\n]*\n", open(bp_path, encoding="utf-8").read(), re.S)
 if not rules:
     sys.exit("Default task rules block not found in BEST_PRACTICES.md")
@@ -118,8 +118,8 @@ if not rules:
 task_rules = re.sub(r"^[ \t]*Exception \(user decision[^\n]*\n", "", rules.group(0), flags=re.M)
 block = f"{start}\n{open(block_path, encoding='utf-8').read()}{task_rules}{end}\n"
 text = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-# Migrate markers from earlier releases (this project was previously named ai-dev-playbook).
-text = text.replace("<!-- ai-dev-playbook:lean start -->", start).replace("<!-- ai-dev-playbook:lean end -->", end)
+# Migrate markers from the short-lived ai-engineering-playbook name.
+text = text.replace("<!-- ai-engineering-playbook:lean start -->", start).replace("<!-- ai-engineering-playbook:lean end -->", end)
 has_start, has_end = start in text, end in text
 if has_start != has_end or (has_start and text.index(start) > text.index(end)):
     sys.exit(f"Broken lean markers in {path}: fix or remove them, then re-run")
