@@ -1,4 +1,4 @@
-# AI Engineering Playbook
+# AI Dev Playbook
 
 An opinionated engineering standard — coding style, testing, security, performance, patterns, code review, and debugging/investigation rigor — written once and reused across any project, with any AI coding agent.
 
@@ -11,12 +11,12 @@ git clone https://github.com/abdelaziz-tleti/ai-dev-playbook.git
 cd ai-dev-playbook
 ```
 
-Then pick **one** of these — `install.sh` always needs a mode, it will refuse to run without one:
+Then pick **one** of these (`./install.sh --help` lists them). It only copies files into `~/.claude` (or your project), and you can undo it with `uninstall`:
 
 | I want... | Run |
 |---|---|
-| My full token-lean Claude Code setup on a new machine (recommended) | `./install.sh lean` |
-| The full rules on **every** project on my machine | `./install.sh global` |
+| Claude Code, global, light context, with my shorter-answer defaults (opinionated: starts the `caveman` skill each session, edits a marked block of `~/.claude/CLAUDE.md`) | `./install.sh lean` |
+| Only the rules, no behaviour change, on **every** project on my machine | `./install.sh global` |
 | This in **one specific** repo only | `./install.sh project /path/to/repo` |
 
 That's it — see [Lean install](#lean-install) and [Installation](#installation) below for what each does, how to verify it, and how to update later.

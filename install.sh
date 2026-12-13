@@ -62,6 +62,10 @@ case "$MODE" in
     DEST_DOC="$TARGET/.claude/best-practices"
     DEST_AGENTS="$TARGET/.claude/agents"
     ;;
+  -h|--help|help|"")
+    sed -n '3,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    exit 0
+    ;;
   *)
     echo "Usage: $0 lean | uninstall-lean | global | project [path] | uninstall global|project [path]" >&2
     exit 1
