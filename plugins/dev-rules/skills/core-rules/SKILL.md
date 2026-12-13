@@ -34,10 +34,10 @@ Condensed from the full rule files (coding-style, testing, git-workflow, develop
 - Failing test: check isolation and mocks; fix the code, not the test, unless the test is wrong. Agent: tdd-guide.
 
 ## Workflow and git
-- Before new code: search existing implementations (`gh search code/repos`), then official docs (Context7), then package registries, then the web (Exa). Prefer proven libraries over hand-rolled code.
+- Before new code: search existing implementations on the code host, then official docs (Context7), then package registries, then the web (Exa). Prefer proven libraries over hand-rolled code.
 - Plan with the blast radius (planner agent), TDD, then code-reviewer right after writing. Fix CRITICAL and HIGH, MEDIUM when possible.
 - Commit: `<type>: <description>`, types feat, fix, refactor, docs, test, chore, perf, ci. Attribution follows the active session config.
-- PR: read the full history and the diff against the base branch, write summary and test plan with TODOs. Never push yourself unless the user's own rules allow it: give the user `git push -u origin <branch>`.
+- PR: read the full history and the diff against the base branch, write summary and test plan with TODOs. Never publish the branch yourself unless the user's own rules allow it: hand the publish step to the user.
 - Before requesting review: CI green, no conflicts, branch up to date.
 
 ## Review
@@ -50,7 +50,7 @@ Condensed from the full rule files (coding-style, testing, git-workflow, develop
 
 ## Security
 - Before commit: no hardcoded secrets, inputs validated, parameterized queries, sanitized HTML, CSRF on, authn and authz verified, rate limiting on all endpoints, error messages leak nothing.
-- Secrets: env vars or a secret manager, checked at startup; never in code, a committed .env or CI logs, even in private repos. A secret in git history is compromised: rotate it. gitleaks pre-commit, trufflehog (verified detection) on a schedule.
+- Secrets: env vars or a secret manager, checked at startup; never in code, a committed .env or CI logs, even in private repos. A secret in git history is compromised: rotate it. a secret scanner before commit and a verified-secret scanner on a schedule.
 - Issue found: stop, run security-reviewer, fix CRITICAL first, rotate exposed secrets, search the codebase for the same issue.
 - OWASP Top 10 2025: A01 access control (IDOR, unvalidated redirects, SSRF), A02 misconfiguration, A03 supply chain, A04 crypto, A05 injection, A06 insecure design, A07 authentication, A08 integrity and deserialization, A09 logging and alerting, A10 error paths that fail open.
 - APIs: object and function-level authz on every endpoint; pagination, payload and rate limits; inventory of versions, retire old ones; validate third-party responses like user input.
@@ -77,4 +77,4 @@ Applies to bugs, incidents, fraud, data anomalies, performance, and any "done / 
 - No inflation: deduplicate; say whether net or gross; give a range when unsure.
 - Report: summary with confidence, evidence, methodology, confidence per claim, open questions, prioritized next steps. Never present a hypothesis as a conclusion.
 - Findings must be reproducible by someone else. Never claim a mechanism (bypass, injection, race condition) without evidence it was exercised. Report net impact (after mitigation, reversal, refund) by default.
-- Read-only while investigating: never run UPDATE/DELETE, kubectl exec or SSH into prod; hand mutating commands to the user. If a write seems needed to confirm a hypothesis, flag it and ask before proposing it.
+- Read-only while investigating: never run data-changing queries or open remote shells on production; hand mutating commands to the user. If a write seems needed to confirm a hypothesis, flag it and ask before proposing it.
