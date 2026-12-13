@@ -30,6 +30,8 @@ Inside Claude Code:
 /plugin install ai-dev-playbook@ai-dev-playbook
 ```
 
+Or in one line: `/plugin install ai-dev-playbook --marketplace abdelaziz-tleti/ai-dev-playbook`.
+
 You get the `caveman` and `token-lean` skills, the `best-practices-guardian` agent, and the condensed core rules injected at each session start. Update with `/plugin marketplace update`, remove with `/plugin uninstall ai-dev-playbook`. A plugin cannot edit `CLAUDE.md`, `settings.json` or the status line: use `./install.sh lean` for those. Do not use both, they overlap.
 
 ## Lean install
