@@ -1,2 +1,4 @@
 .DS_Store
 plugins/*/.claude-plugin/types/
+__pycache__/
+*.pyc
