@@ -1,5 +1,5 @@
 {
-  "name": "eng-guardrails",
+  "name": "dev-rules",
   "version": "1.0.0",
   "description": "Engineering guardrails for AI coding agents: condensed core rules skill, a best-practices review agent, and the caveman and token-lean skills.",
   "author": { "name": "abdelaziz-tleti" },

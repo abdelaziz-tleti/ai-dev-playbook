@@ -5,7 +5,7 @@ description: Condensed engineering rules (security, zero regression, testing, re
 
 # Core rules (condensed)
 
-Condensed from `~/.claude/rules-full/common/*.md` (coding-style, testing, git-workflow, development-workflow, code-review, security, debugging-investigation, philosophy). Read the full file on demand when a task needs its detail. The default task rules in CLAUDE.md win over this file.
+Condensed from the full rule files (coding-style, testing, git-workflow, development-workflow, code-review, security, debugging-investigation, philosophy). Read the full file on demand when a task needs its detail. The default task rules in project rules file  win over this file.
 
 ## Priorities
 - Order: security, then zero regression, then SOLID design, then style and performance.
@@ -21,7 +21,7 @@ Condensed from `~/.claude/rules-full/common/*.md` (coding-style, testing, git-wo
 - Files 200-400 lines, 800 max, organized by feature. Functions under 50 lines. Nesting 4 levels max (early returns). No magic numbers or hardcoded values (constants or config). Clarity over cleverness; no premature optimization.
 - Errors: handle explicitly at every level, user-friendly UI message, detailed server log, never swallow.
 - Validate input at boundaries (schema), fail fast. Never trust external data (API responses, user input, files).
-- Naming: camelCase variables and functions; is/has/should/can booleans; PascalCase types and components; UPPER_SNAKE_CASE constants; `use` prefix for hooks.
+- Naming: camelCase variables and functions; is/has/should/can booleans; PascalCase types and components; UPPER_SNAKE_CASE constants; `use` prefix for automation steps.
 - No console.log or debug statements left.
 
 ## Testing
@@ -37,7 +37,7 @@ Condensed from `~/.claude/rules-full/common/*.md` (coding-style, testing, git-wo
 - Before new code: search existing implementations (`gh search code/repos`), then official docs (Context7), then package registries, then the web (Exa). Prefer proven libraries over hand-rolled code.
 - Plan with the blast radius (planner agent), TDD, then code-reviewer right after writing. Fix CRITICAL and HIGH, MEDIUM when possible.
 - Commit: `<type>: <description>`, types feat, fix, refactor, docs, test, chore, perf, ci. Attribution follows the active session config.
-- PR: read the full history and `git diff <base>...HEAD`, write summary and test plan with TODOs. Never push yourself unless the user's own rules allow it: give the user `git push -u origin <branch>`.
+- PR: read the full history and the diff against the base branch, write summary and test plan with TODOs. Never push yourself unless the user's own rules allow it: give the user `git push -u origin <branch>`.
 - Before requesting review: CI green, no conflicts, branch up to date.
 
 ## Review
@@ -63,7 +63,7 @@ Applies when code touches login, 2FA, password reset, e-mail change, sessions, t
 - 2FA on every session path. Any bypass is explicit, on a named list, logged and expiring. Never trust a client flag to skip a check. Codes are single-use, short-lived, bound to one attempt, rate-limited. Keep history: never overwrite a code's creation timestamp. Never claim 2FA is active or fixed without reading that exact path (an identity provider may have its own OTP and bypass attributes). A code sent is not a code used.
 - Reset link only to the account's verified address. A reset invalidates sessions and forces 2FA at next login; token single-use, short expiry. An e-mail, password or phone change alerts the old address; without a verified address, block sensitive operations for a cooling-off period. Reject disposable addresses for privileged accounts.
 - Authz: the role says who, not on what. Check ownership server-side (an admin acts only on their own organization). Same control on all similar endpoints and variants (extra parameter, GET vs POST). Default deny on missing config. Revalidate client-sent id, tenant, file name, e-mail, IP.
-- Money: survive double submit and replay (idempotency key or state check). Funds only to the authenticated owner's account, verified server-side. Amount and frequency limits per account and organization. Extra check or a flag right after a credential change or from a new, hosting or VPN IP. Take states and enums from their source of truth in code, never memory.
+- Money: survive double submit and replay (idempotency key or state check). Funds only to the authenticated owner's account, verified server-side. Amount and frequency limits per account and organization. Extra check or a flag right after a secret values change or from a new, hosting or VPN IP. Take states and enums from their source of truth in code, never memory.
 - Audit: author user id, IP, user agent, auth path, timestamp on every sensitive action. No table may drop the author. Log login success and failure, 2FA sent and used, reset requested and consumed, e-mail or password change, bypass applied, financial operations. Never log secrets.
 - Test the abuse case: replay with another account's or organization's id. Data returned instead of a refusal means not done.
 

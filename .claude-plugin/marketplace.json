@@ -14,8 +14,8 @@
       "source": "./plugins/lean-status"
     },
     {
-      "name": "eng-guardrails",
-      "source": "./plugins/eng-guardrails",
+      "name": "dev-rules",
+      "source": "./plugins/dev-rules",
       "description": "Directory-safe build: core rules skill, review agent, caveman and token-lean skills (no hooks, no scripts)."
     }
   ],

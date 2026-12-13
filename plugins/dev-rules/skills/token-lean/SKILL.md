@@ -26,7 +26,7 @@ Reduce tokens spent on input and context. Never at the cost of correctness, secu
 
 - After a finished sub-task with large intermediate output, suggest `/compact`.
 - Suggest a fresh session when switching to an unrelated task or repo.
-- Do not load a full reference when one section answers. Example: read the needed section of `BEST_PRACTICES.md`, not the file.
+- Do not load a full reference when one section answers. Example: read the needed section of the best-practices reference, not the file.
 
 ## Never trim
 
