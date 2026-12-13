@@ -71,7 +71,7 @@ Applies when code touches login, 2FA, password reset, e-mail change, sessions, t
 Applies to bugs, incidents, fraud, data anomalies, performance, and any "done / working / fine" claim.
 - Back every claim with an artifact (query result, log line, trace, repro). Label PROVEN, HYPOTHESIS or RULED OUT. Absence of evidence proves nothing; a theoretical weakness is not a proven exploit.
 - "Done", "passing", "fixed", "no regression" only after a check in this session. "Is it really ok?" means re-verify, not repeat. If unverifiable, say so.
-- Scope the check to the claim: repo consistency is not end-to-end. For anything installed, deployed or run elsewhere, run it on a realistic target and inspect the result.
+- Scope the check to the claim: repo consistency is not end-to-end. For anything deployed or run elsewhere, run it on a realistic target and inspect the result.
 - Full depth on the first review: structure, runtime, factual accuracy, cross-file consistency. A repeat ask that finds new bugs means a missing check category: name it.
 - Traceability: exact command or query, time, data source, literal result. Concrete IDs (transaction, user, request, SHA, timestamp), never "some users". Keep the query log.
 - No inflation: deduplicate; say whether net or gross; give a range when unsure.
