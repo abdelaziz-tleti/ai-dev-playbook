@@ -1,0 +1,10 @@
+# Changelog
+
+## 1.0.0
+
+- First public release as `ai-engineering-playbook`.
+- Modes: `lean` (condensed always-loaded rules, recommended), `global`, `project`.
+- `global` refuses to run over a lean install unless `--force`, to avoid loading the rules twice.
+- Optional hooks: `effort-reminder.sh` (no context tokens), `stop-tsc-diff.py`.
+- `lean-status` plugin: status line with model, effort, context and cost.
+- Renamed from `ai-dev-playbook`; the installer migrates the old CLAUDE.md block markers.

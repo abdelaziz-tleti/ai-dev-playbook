@@ -1,0 +1,5 @@
+{
+  "name": "ai-engineering-playbook",
+  "owner": { "name": "abdelaziz-tleti" },
+  "plugins": [{ "name": "lean-status", "source": "./plugins/lean-status" }]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "lean-status",
+  "version": "0.1.1",
+  "description": "Status line: model, effort, context used, session cost, and a /clear hint when the context grows.",
+  "author": {
+    "name": "abdelaziz-tleti"
+  }
+}

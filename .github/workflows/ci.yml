@@ -1,0 +1,21 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell syntax and lint
+        run: |
+          bash -n install.sh lean/install-lean.sh lean/statusline.sh lean/hooks/*.sh
+          shellcheck -S warning install.sh lean/install-lean.sh lean/statusline.sh lean/hooks/*.sh
+      - name: JSON validity
+        run: |
+          for f in .claude-plugin/marketplace.json plugins/lean-status/.claude-plugin/plugin.json lean/settings.lean.json; do jq . "$f" >/dev/null; done
+      - name: Installer smoke test (throwaway HOME)
+        run: |
+          export HOME="$(mktemp -d)"
+          ./install.sh lean
+          test -f "$HOME/.claude/rules/best-practices/core.md"
+          ./install.sh global && exit 1 || true
+          ./install.sh lean
