@@ -2,8 +2,10 @@
   "name": "dev-rules",
   "displayName": "GreenDev",
   "version": "1.0.0",
-  "description": "Engineering guardrails for AI coding agents: condensed core rules skill, a best-practices review agent, and the caveman and token-lean skills.",
-  "author": { "name": "abdelaziz-tleti" },
+  "description": "Safer, leaner AI coding. Adds a condensed engineering rule set (security first, zero regression, tests, review, evidence-based debugging), a code-audit agent, and two skills that cut token use.",
+  "author": {
+    "name": "abdelaziz-tleti"
+  },
   "license": "MIT",
   "homepage": "https://github.com/abdelaziz-tleti/ai-dev-playbook",
   "repository": "https://github.com/abdelaziz-tleti/ai-dev-playbook"
