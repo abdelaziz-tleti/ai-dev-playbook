@@ -9,8 +9,8 @@ jobs:
           persist-credentials: false
       - name: Shell syntax and lint
         run: |
-          bash -n install.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
-          shellcheck -S warning install.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
+          bash -n install.sh uninstall.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
+          shellcheck -S warning install.sh uninstall.sh lean/install-lean.sh lean/uninstall-lean.sh lean/statusline.sh lean/hooks/*.sh
       - name: JSON validity
         run: |
           for f in .claude-plugin/marketplace.json plugins/lean-status/.claude-plugin/plugin.json lean/settings.lean.json; do jq . "$f" >/dev/null; done
@@ -38,3 +38,5 @@ jobs:
           export HOME="$(mktemp -d)"
           ./install.sh global
           test -d "$HOME/.claude/rules/best-practices/common"
+          ./install.sh uninstall global
+          test ! -e "$HOME/.claude/rules/best-practices/common"

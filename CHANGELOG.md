@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0
+
+- Added `./install.sh uninstall global|project [path]` (removes unmodified installed files and the project `.gitignore` block).
+
 ## 1.2.1
 
 - CI: hook and status line tests; Dependabot for GitHub Actions.

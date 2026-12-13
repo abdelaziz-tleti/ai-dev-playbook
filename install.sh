@@ -5,6 +5,7 @@
 #   ./install.sh global [--force]    # ~/.claude/rules/best-practices/, ~/.claude/best-practices/BEST_PRACTICES.md, ~/.claude/agents/
 #   ./install.sh lean                # token-lean global setup for Claude Code, see lean/install-lean.sh
 #   ./install.sh uninstall-lean      # reverts the lean install, see lean/uninstall-lean.sh
+#   ./install.sh uninstall global|project [path]   # reverts global or project, see uninstall.sh
 #   ./install.sh project [path]      # <path>/.claude/{rules,best-practices,agents}/... ; path defaults to the current directory
 #                                     # also gitignores the installed paths in that project (see below)
 #
@@ -43,6 +44,10 @@ case "$MODE" in
   uninstall-lean)
     exec bash "$SCRIPT_DIR/lean/uninstall-lean.sh"
     ;;
+  uninstall)
+    shift
+    exec bash "$SCRIPT_DIR/uninstall.sh" "$@"
+    ;;
   lean)
     exec bash "$SCRIPT_DIR/lean/install-lean.sh"
     ;;
@@ -58,7 +63,7 @@ case "$MODE" in
     DEST_AGENTS="$TARGET/.claude/agents"
     ;;
   *)
-    echo "Usage: $0 lean | uninstall-lean | global | project [path]" >&2
+    echo "Usage: $0 lean | uninstall-lean | global | project [path] | uninstall global|project [path]" >&2
     exit 1
     ;;
 esac
