@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Lean CLAUDE.md block: ultra-compact answers by default, explanations only on request.
+
 ## 1.0.0
 
 - First public release as `ai-engineering-playbook`.

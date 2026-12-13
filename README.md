@@ -32,7 +32,7 @@ That's it — see [Lean install](#lean-install) and [Installation](#installation
 | `caveman` and `token-lean` skills | `~/.claude/skills/` | Shorter answers, fewer and smaller reads |
 | [`lean/statusline.sh`](lean/statusline.sh) | `~/.claude/statusline.sh` | Shows model, effort, context size and session cost; adds `new task? /clear` past 120k tokens (`CLEAR_HINT_TOKENS`). Costs no context tokens |
 | [`lean/settings.lean.json`](lean/settings.lean.json) | merged into `~/.claude/settings.json` | Read-deny on lockfiles, build output, minified files, `.env`; sub-agents on Sonnet by default; auto-compact at 200k tokens |
-| [`lean/CLAUDE.block.md`](lean/CLAUDE.block.md) + the default task rules from `BEST_PRACTICES.md` | marked block in `~/.claude/CLAUDE.md` | Starts caveman and token-lean every session |
+| [`lean/CLAUDE.block.md`](lean/CLAUDE.block.md) + the default task rules from `BEST_PRACTICES.md` | marked block in `~/.claude/CLAUDE.md` | Starts caveman and token-lean every session, ultra-compact answers by default |
 
 Safe to re-run: identical files are skipped, replaced files are backed up to `~/.claude/backups/ai-engineering-playbook-<timestamp>/`, existing `env` keys and `statusLine` are kept, deny rules are merged, and the `CLAUDE.md` block is updated in place. If a previous `./install.sh global` put full rules under `~/.claude/rules/best-practices/{common,web}`, they are moved out so they are not loaded twice.
 
