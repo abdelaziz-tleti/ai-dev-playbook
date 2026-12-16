@@ -50,5 +50,5 @@ print(f"Removed lean block from {path}")
 PY
 
 # Prune empty directories left behind.
-find "$CLAUDE_DIR/rules-full" "$CLAUDE_DIR/best-practices" "$CLAUDE_DIR/skills/caveman" "$CLAUDE_DIR/skills/token-lean" -type d -empty -delete 2>/dev/null || true
+find "$CLAUDE_DIR/rules-full" "$CLAUDE_DIR/best-practices" "$CLAUDE_DIR/skills/caveman" "$CLAUDE_DIR/skills/token-lean" "$CLAUDE_DIR/skills/save-session" "$CLAUDE_DIR/skills/resume-session" -type d -empty -delete 2>/dev/null || true
 echo "Done. settings.json untouched. Restart Claude Code."
