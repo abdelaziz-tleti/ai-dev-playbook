@@ -42,7 +42,7 @@ You get the `caveman` and `token-lean` skills, the `best-practices-guardian` age
 |---|---|---|
 | [`lean/core.md`](lean/core.md) (~10 KB) | `~/.claude/rules/best-practices/core.md` (auto-loaded) | Condensed rules, instead of ~45 KB of full rules every session |
 | `rules/common`, `rules/web`, `BEST_PRACTICES.md`, guardian agent | `~/.claude/rules-full/`, `~/.claude/best-practices/`, `~/.claude/agents/` (not auto-loaded, except the agent) | Full detail, read on demand |
-| `caveman` and `token-lean` skills | `~/.claude/skills/` | Shorter answers, fewer and smaller reads |
+| `caveman`, `token-lean`, `save-session` and `resume-session` skills | `~/.claude/skills/` | Shorter answers, fewer and smaller reads; save a session to `~/.claude/session-saves/` and resume from the last 10 by number |
 | [`lean/statusline.sh`](lean/statusline.sh) | `~/.claude/statusline.sh` | Shows model, effort, context size and session cost; adds `new task? /clear` past 120k tokens (`CLEAR_HINT_TOKENS`). Costs no context tokens |
 | [`lean/settings.lean.json`](lean/settings.lean.json) | merged into `~/.claude/settings.json` | Read-deny on lockfiles, build output, minified files, `.env`; sub-agents on Sonnet by default; auto-compact at 200k tokens |
 | [`lean/CLAUDE.block.md`](lean/CLAUDE.block.md) + the default task rules from `BEST_PRACTICES.md` | marked block in `~/.claude/CLAUDE.md` | Starts caveman and token-lean every session, ultra-compact answers by default |

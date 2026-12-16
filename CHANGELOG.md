@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `./install.sh lean` also installs `save-session` and `resume-session` skills (save a session handoff note, resume from the last 10 by number).
+
 ## 1.4.0
 
 - Installable as a Claude Code plugin (`ai-dev-playbook`): skills, review agent, core rules at session start. Marketplace now lists it next to `lean-status`.

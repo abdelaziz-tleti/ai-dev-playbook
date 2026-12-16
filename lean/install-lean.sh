@@ -72,7 +72,7 @@ fi
 install_file "$REPO_DIR/agents/best-practices-guardian.md" "$CLAUDE_DIR/agents/best-practices-guardian.md"
 
 # 3. Skills and status line.
-for s in caveman token-lean; do
+for s in caveman token-lean save-session resume-session; do
   install_file "$SCRIPT_DIR/skills/$s/SKILL.md" "$CLAUDE_DIR/skills/$s/SKILL.md"
 done
 install_file "$SCRIPT_DIR/statusline.sh" "$CLAUDE_DIR/statusline.sh"

@@ -30,7 +30,7 @@ for d in common web; do
 done
 remove_if_identical "$REPO_DIR/BEST_PRACTICES.md" "$CLAUDE_DIR/best-practices/BEST_PRACTICES.md"
 remove_if_identical "$REPO_DIR/agents/best-practices-guardian.md" "$CLAUDE_DIR/agents/best-practices-guardian.md"
-for s in caveman token-lean; do remove_if_identical "$SCRIPT_DIR/skills/$s/SKILL.md" "$CLAUDE_DIR/skills/$s/SKILL.md"; done
+for s in caveman token-lean save-session resume-session; do remove_if_identical "$SCRIPT_DIR/skills/$s/SKILL.md" "$CLAUDE_DIR/skills/$s/SKILL.md"; done
 remove_if_identical "$SCRIPT_DIR/statusline.sh" "$CLAUDE_DIR/statusline.sh"
 
 python3 - "$CLAUDE_DIR/CLAUDE.md" <<'PY'
